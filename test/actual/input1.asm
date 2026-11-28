@@ -1,0 +1,5 @@
+COPY    START   1000
+FIRST   STL     RETADR
+        ADD     VALUE
+RETADR  RESW    1
+        END     FIRST
