@@ -1,16 +1,5 @@
-filename = "test/actual/input1.asm"
 
-with open(filename, "r") as file:
-    lines = file.readlines()
-print("Assembly file contents:")
 
-SYMTAB = {} #stores the addresses of the labels
-intermediate = [] #stores information pass2 will need
-
-startAddress = 0 #where the program begins
-locctr = 0 #calculates the address of the next instruction
-for line in lines:
-    print(line, end="")
 OPTAB = {
     "FIX": ("C4", 1),
     "FLOAT": ("C0", 1),
@@ -88,44 +77,66 @@ def parse_line(line):
 
     return label, operation, operand
 
-for line in lines:
-    result = parse_line(line)
-    if result is not None:
-        label, operation, operand = result
-        if label and operation != "START":
-            SYMTAB[label] = locctr
-        if operation == "START": 
-            startAddress = int(operand, 16)
-            locctr = startAddress
-            if label:
-                SYMTAB[label] = locctr
-            print("Starting address:", hex(startAddress))
 
-        elif operation in OPTAB:
-            opcode, format = OPTAB[operation]
-            print(hex(locctr), operation)
-            locctr += format
-        elif operation == "RESW":
-            print(hex(locctr), operation, operand)
-            locctr += 3 * int(operand)
-        elif operation == "RESB":
-            print(hex(locctr), operation, operand)
-            locctr += int(operand)
-        elif operation == "WORD":
-            print(hex(locctr), operation, operand)
-            locctr += 3
-        elif operation == "BYTE":
-            print(hex(locctr), operation, operand)
-            if operand.startswith("C'") and operand.endswith("'"):
-                locctr += len(operand) - 3
-            elif operand.startswith("X'") and operand.endswith("'"):
-                locctr += (len(operand) - 3) // 2
+def pass1(lines):
+    SYMTAB = {}
+    intermediate = []
+    startAddress = 0
+    locctr = 0
+
+    for line in lines:
+        result = parse_line(line)
+        if result is not None:
+            label, operation, operand = result
+            if operation == "START":
+                startAddress = int(operand, 16)
+                locctr = startAddress
+                if label:
+                    SYMTAB[label] = locctr
+                print("Starting address:", hex(startAddress))
+
             else:
-                print("Invalid BYTE operand:", operand)
-        elif operation == "END":
-            print("program end at:", hex(locctr))
-        else:
-            print(operation, "not found in OPTAB")
-length = locctr - startAddress
-print("Program length:", hex(length))
-print("SYMTAB:", SYMTAB)
+                if label:
+                    SYMTAB[label] = locctr
+                if operation in OPTAB:
+                    opcode, instruction_format = OPTAB[operation]
+                    print(hex(locctr), operation)
+                    locctr += instruction_format
+                elif operation == "RESW":
+                    print(hex(locctr), operation, operand)
+                    locctr += 3 * int(operand)
+                elif operation == "RESB":
+                    print(hex(locctr), operation, operand)
+                    locctr += int(operand)
+                elif operation == "WORD":
+                    print(hex(locctr), operation, operand)
+                    locctr += 3
+                elif operation == "BYTE":
+                    print(hex(locctr), operation, operand)
+                    if operand.startswith("C'") and operand.endswith("'"):
+                        locctr += len(operand) - 3
+                    elif operand.startswith("X'") and operand.endswith("'"):
+                        locctr += (len(operand) - 3) // 2
+                    else:
+                        print("Invalid BYTE operand:", operand)
+                elif operation == "END":
+                    print("Program ends at:", hex(locctr))
+                else:
+                    print(operation, "not found in OPTAB")
+    length = locctr - startAddress
+
+    return SYMTAB, intermediate, startAddress, locctr, length
+
+
+if __name__ == "__main__":
+
+    filename = "test/actual/input2.asm"
+
+    with open(filename, "r") as file:
+        lines = file.readlines()
+
+    SYMTAB, intermediate, startAddress, locctr, length = pass1(lines)
+
+    print("Program length:", hex(length))
+    print("SYMTAB:", SYMTAB)
+
