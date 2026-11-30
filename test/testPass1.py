@@ -1,7 +1,6 @@
 from src.main import pass1
 
 #tes1 from input1.asm
-
 lines1 = [
     "COPY    START   1000\n",
     "FIRST   STL     RETADR\n",
