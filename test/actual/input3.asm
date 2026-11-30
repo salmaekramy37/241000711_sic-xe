@@ -1,0 +1,9 @@
+COPY    START   1000
+FIRST   LDA     VALUE
+        STA     BUFFER
+VALUE   WORD    5
+BUFFER  RESW    1
+        +JSUB   ROUTINE
+        RSUB
+ROUTINE RSUB
+        END     FIRST
