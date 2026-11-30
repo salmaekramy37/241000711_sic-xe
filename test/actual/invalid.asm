@@ -1,0 +1,5 @@
+COPY    START   1000
+FIRST   LDA     VALUE
+        WRONG   VALUE
+VALUE   WORD    5
+        END     FIRST

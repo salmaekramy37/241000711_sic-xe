@@ -343,7 +343,7 @@ def pass1(lines):
 
 if __name__ == "__main__":
 
-    filename = "test/actual/input3.asm"
+    filename = "test/actual/input2.asm"
 
     with open(filename, "r") as file:
         lines = file.readlines()
@@ -362,4 +362,7 @@ if __name__ == "__main__":
     with open("output.obj", "w") as file:
        for record in object_program:
            file.write(record + "\n")
+
+    with open("output.obj", "r") as file:
+       print(file.read())
 
