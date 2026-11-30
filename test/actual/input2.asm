@@ -1,0 +1,6 @@
+COPY    START   2000
+FIRST   LDA     VALUE
+        WORD    5
+VALUE   BYTE    C'ABC'
+BUFFER  RESB    4
+        END     FIRST
