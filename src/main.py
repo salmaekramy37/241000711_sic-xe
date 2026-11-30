@@ -343,7 +343,7 @@ def pass1(lines):
 
 if __name__ == "__main__":
 
-    filename = "test/actual/input2.asm"
+    filename = "test/actual/input2.asm"   
 
     with open(filename, "r") as file:
         lines = file.readlines()
